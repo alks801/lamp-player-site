@@ -28,15 +28,21 @@
   const trackDownload = (event) => {
     if (event.type === 'auxclick' && event.button !== 1) return;
 
-    const link = event.target.closest('a[data-download="apk"]');
+    const link = event.target.closest('a[data-download]');
     if (!link) return;
+
+    // data-download="apk" is the Android file and the goal download_apk;
+    // data-download="mac" is the Mac disk image and the goal download_mac.
+    const kind = link.dataset.download;
+    const platforms = { apk: 'android', mac: 'macos' };
+    if (!platforms[kind]) return;
 
     const url = new URL(link.href);
     const release = url.pathname.match(/\/releases\/download\/([^/]+)\//);
-    window.ym(counterId, 'reachGoal', 'download_apk', {
+    window.ym(counterId, 'reachGoal', `download_${kind}`, {
       language: document.documentElement.lang,
       version: release ? release[1].replace(/^v/, '') : 'unknown',
-      platform: 'android',
+      platform: platforms[kind],
       file_name: url.pathname.split('/').pop(),
     });
   };
