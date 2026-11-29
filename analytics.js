@@ -32,7 +32,9 @@
     if (!link) return;
 
     // data-download="apk" is the Android file and the goal download_apk;
-    // data-download="mac" is the Mac disk image and the goal download_mac.
+    // data-download="mac" is the Mac disk image and the goal download_mac;
+    // "windows" and "linux" are those archives, goals download_windows and
+    // download_linux.
     const kind = link.dataset.download;
     const platforms = { apk: 'android', mac: 'macos' };
     if (!platforms[kind]) return;
