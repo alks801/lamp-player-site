@@ -25,31 +25,48 @@
     webvisor: false,
   });
 
-  const trackDownload = (event) => {
+  // What a click on [link] counts as: the name of a Metrica goal and what is
+  // sent with it, or null for a link that is not counted.
+  //
+  // Goals (each has to exist in Metrica as a "JavaScript event" goal with
+  // this identifier):
+  //   download_apk, download_mac, download_windows, download_linux
+  //       a file of the app; links carry data-download="apk" and so on.
+  //       Sent with it: the version, the file's name, the page's language,
+  //       and where the link is: "home" for the buttons of the home page,
+  //       "history" for the links to past versions.
+  //   thanks_click     the link to the thanks page
+  //   contact_email    the author's address
+  const goalFor = (link) => {
+    const language = document.documentElement.lang;
+    const kind = link.dataset.download;
+    const platforms = { apk: 'android', mac: 'macos', windows: 'windows', linux: 'linux' };
+    if (platforms[kind]) {
+      const url = new URL(link.href);
+      const release = url.pathname.match(/\/releases\/download\/([^/]+)\//);
+      return [`download_${kind}`, {
+        language,
+        version: release ? release[1].replace(/^v/, '') : 'unknown',
+        platform: platforms[kind],
+        file_name: url.pathname.split('/').pop(),
+        place: link.closest('.files') ? 'history' : 'home',
+      }];
+    }
+    const href = link.getAttribute('href') || '';
+    if (href === 'thanks.html') return ['thanks_click', { language }];
+    if (href.startsWith('mailto:')) return ['contact_email', { language }];
+    return null;
+  };
+
+  const track = (event) => {
     if (event.type === 'auxclick' && event.button !== 1) return;
 
-    const link = event.target.closest('a[data-download]');
-    if (!link) return;
-
-    // data-download="apk" is the Android file and the goal download_apk;
-    // data-download="mac" is the Mac disk image and the goal download_mac;
-    // "windows" and "linux" are those archives, goals download_windows and
-    // download_linux.
-    const kind = link.dataset.download;
-    const platforms = { apk: 'android', mac: 'macos' };
-    if (!platforms[kind]) return;
-
-    const url = new URL(link.href);
-    const release = url.pathname.match(/\/releases\/download\/([^/]+)\//);
-    window.ym(counterId, 'reachGoal', `download_${kind}`, {
-      language: document.documentElement.lang,
-      version: release ? release[1].replace(/^v/, '') : 'unknown',
-      platform: platforms[kind],
-      file_name: url.pathname.split('/').pop(),
-    });
+    const link = event.target.closest('a');
+    const goal = link && goalFor(link);
+    if (goal) window.ym(counterId, 'reachGoal', goal[0], goal[1]);
   };
 
   // Keep the native link behavior, including keyboard and middle-click activation.
-  document.addEventListener('click', trackDownload);
-  document.addEventListener('auxclick', trackDownload);
+  document.addEventListener('click', track);
+  document.addEventListener('auxclick', track);
 })();
