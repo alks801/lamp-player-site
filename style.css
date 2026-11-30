@@ -47,14 +47,6 @@ a.badge.go { background: var(--green); color: #07100a; font-weight: 700; }
 a.badge.go:hover { background: #8cffb0; color: #07100a; }
 .badge.soon { color: var(--muted); }
 .hero .note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-.hero .count { margin: 4px 0 14px; font-size: 15px; }
-.count b {
-  display: inline-block; padding: 0 10px; margin-right: 8px; vertical-align: middle;
-  background: #060a07; color: var(--green); font-size: 24px; letter-spacing: 3px;
-  border: 2px solid var(--edge-dark); border-right-color: var(--edge-light);
-  border-bottom-color: var(--edge-light);
-}
-.count span { color: var(--muted); font-size: 13px; white-space: nowrap; }
 
 .panel {
   background: var(--panel); padding: 20px 24px; margin: 24px 0;
