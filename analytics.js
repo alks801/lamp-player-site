@@ -35,11 +35,21 @@
   //       Sent with it: the version, the file's name, the page's language,
   //       and where the link is: "home" for the buttons of the home page,
   //       "history" for the links to past versions.
+  //   download_ios     the App Store page of the iPhone version
+  //       (data-download="ios"); sent with it: the page's language and
+  //       where the link is, as above.
   //   thanks_click     the link to the thanks page
   //   contact_email    the author's address
   const goalFor = (link) => {
     const language = document.documentElement.lang;
     const kind = link.dataset.download;
+    if (kind === 'ios') {
+      return ['download_ios', {
+        language,
+        platform: 'ios',
+        place: link.closest('.files') ? 'history' : 'home',
+      }];
+    }
     const platforms = { apk: 'android', mac: 'macos', windows: 'windows', linux: 'linux' };
     if (platforms[kind]) {
       const url = new URL(link.href);
