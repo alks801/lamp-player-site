@@ -68,7 +68,8 @@
     }
     if (link.dataset.pay) return ['thanks_pay', { language, method: link.dataset.pay }];
     const href = link.getAttribute('href') || '';
-    if (href === 'thanks.html' || href === 'thanks-ru.html') return ['thanks_click', { language }];
+    const page = href.split('?')[0];
+    if (page === 'thanks.html' || page === 'thanks-ru.html') return ['thanks_click', { language }];
     if (href.startsWith('mailto:')) return ['contact_email', { language }];
     return null;
   };
