@@ -5,24 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Lamp Player — say thanks</title>
-<!-- The "Say thanks" key of the app opens this page, and this page sends the
-     browser on to wherever payments are taken now. To move the payment page,
-     change the address here, in all three places; the app stays as it is. -->
-<meta http-equiv="refresh" content="0; url=https://pay.206-189-60-96.sslip.io/p/lamp-player/thank-you">
+<!-- The "Say thanks" key of the app opens this page; its address is built
+     into every copy of the app and must not change. A reader whose browser
+     prefers Russian is sent on to thanks-ru.html, unless they came here by
+     the language switch (thanks.html?en). The payment addresses are in both
+     pages; change them in both. -->
+<script>
+  if (location.search !== '?en' &&
+      /^ru\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '')) {
+    location.replace('thanks-ru.html');
+  }
+</script>
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
-<script>location.replace('https://pay.206-189-60-96.sslip.io/p/lamp-player/thank-you');</script>
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./"><img src="img/icon-192.png" alt=""><b>LAMP PLAYER</b></a>
+    <nav class="lang"><a href="thanks.html?en" aria-current="page">English</a><a href="thanks-ru.html">Русский</a></nav>
   </header>
+
+  <h1 class="page">SAY THANKS</h1>
+  <p>Lamp Player is free, with no ads and no subscriptions. If you enjoy it, you can thank the author. It is entirely optional: the player stays the same either way.</p>
+
   <div class="panel">
-    <h2>THANK YOU / СПАСИБО</h2>
-    <p>Opening the thank-you page… If nothing happens, <a href="https://pay.206-189-60-96.sslip.io/p/lamp-player/thank-you">open it here</a>.</p>
-    <p>Открываем страницу благодарности… Если ничего не происходит, <a href="https://pay.206-189-60-96.sslip.io/p/lamp-player/thank-you">откройте её здесь</a>.</p>
+    <h2>FROM OUTSIDE RUSSIA</h2>
+    <p>For payments from any country other than Russia: a transfer to TBC Bank (Georgia).</p>
+    <a class="badge go" data-pay="world" href="https://transfer.tbcbank.ge/?iban=cRDEmHw/HqSmcRfVh0MGTvqEcaw8j8e+GIY/Fh6nwGmU1rx4KwR3jf/mFgXUPhiLhQk=">Through TBC Bank</a>
   </div>
+
+  <div class="panel">
+    <h2>FROM RUSSIA</h2>
+    <p>Through T-Bank or YooMoney, whichever suits you.</p>
+    <a class="badge go" data-pay="tbank" href="https://pay.cloudtips.ru/p/22b34f34">Through T-Bank</a>
+    <a class="badge go" data-pay="yoomoney" href="https://pay.206-189-60-96.sslip.io/p/lamp-player/thank-you">Through YooMoney</a>
+  </div>
+
+  <footer>
+    <a href="./">Lamp Player</a> ·
+    <a href="mailto:denisevich.aa@gmail.com">denisevich.aa@gmail.com</a>
+  </footer>
 </div>
 </body>
 </html>

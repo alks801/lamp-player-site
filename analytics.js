@@ -39,6 +39,10 @@
   //       (data-download="ios"); sent with it: the page's language and
   //       where the link is, as above.
   //   thanks_click     the link to the thanks page
+  //   thanks_pay       a payment key of the thanks page; sent with it: the
+  //       way ("tbank" or "yoomoney" for transfers in Russia, "world"
+  //       for the rest)
+  //       and the page's language
   //   contact_email    the author's address
   const goalFor = (link) => {
     const language = document.documentElement.lang;
@@ -62,8 +66,9 @@
         place: link.closest('.files') ? 'history' : 'home',
       }];
     }
+    if (link.dataset.pay) return ['thanks_pay', { language, method: link.dataset.pay }];
     const href = link.getAttribute('href') || '';
-    if (href === 'thanks.html') return ['thanks_click', { language }];
+    if (href === 'thanks.html' || href === 'thanks-ru.html') return ['thanks_click', { language }];
     if (href.startsWith('mailto:')) return ['contact_email', { language }];
     return null;
   };
