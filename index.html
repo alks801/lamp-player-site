@@ -8,6 +8,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
 <script src="analytics.js" defer></script>
+<script src="platform.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -21,21 +22,58 @@
     <div>
       <h1>LAMP PLAYER</h1>
       <p>A retro player for your own music and internet radio. Seven skins, cassettes you can swap, a player that turns as you tilt the phone, and keys that click.</p>
-      <a class="badge go" data-download="apk" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-arm64.apk">Download APK · Android · 0.1.4</a>
-      <a class="badge go" data-download="mac" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-mac.dmg">Download for Mac · 0.1.4</a>
-      <a class="badge go" data-download="ios" href="https://apps.apple.com/app/id6840424270">App Store · iPhone</a>
-      <a class="badge go" data-download="windows" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-windows-x64.zip">Windows · 0.1.4 · beta</a>
-      <a class="badge go" data-download="linux" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-linux-x64.tar.gz">Linux · 0.1.4 · beta</a>
-      <span class="badge soon">Google Play: coming soon</span>
-      <p class="note"><a href="changelog.html">What is new in this version</a></p>
-      <p class="note">Android: 30 MB, for phones with a 64-bit processor (almost every phone since 2017). Android will ask you to allow installing from your browser: that is normal for an app from outside the store.</p>
-      <p class="note">iPhone: free on the App Store, iOS 15 or later. Put your music into the Lamp Player folder in the Files app: the eject key in the player opens it for you.</p>
-      <p class="note">Mac: 33 MB, macOS 12 or later, Apple and Intel processors. Open the downloaded file and drag Lamp Player to Applications. The app is signed and notarized by Apple.</p>
-      <p class="note">Windows: 19 MB, Windows 10 or later, 64-bit. Unpack the archive and run LampPlayer.exe. Windows will warn about an unknown publisher: "More info", then "Run anyway".</p>
-      <p class="note">Linux: 16 MB, 64-bit (x86-64), needs GTK 3. Unpack the archive and run ./lamp-player.</p>
-      <p class="note">The Windows and Linux versions are in beta: they are built, but have not been tried on real computers yet. If something does not work, please write.</p>
     </div>
   </section>
+
+  <section class="downloads" data-others="Other platforms">
+    <div class="dl">
+      <div class="dl-text">
+        <h3>Android</h3>
+        <p class="spec">Android 7+ · 64-bit<br>APK, 30 MB<br><span class="sub">Google Play: coming soon</span></p>
+      </div>
+      <a class="badge go" data-download="apk" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-arm64.apk">Download</a>
+    </div>
+    <div class="dl">
+      <div class="dl-text">
+        <h3>iPhone</h3>
+        <p class="spec">iOS 15+<br>free</p>
+      </div>
+      <a class="badge go" data-download="ios" href="https://apps.apple.com/app/id6840424270">App Store</a>
+    </div>
+    <div class="dl">
+      <div class="dl-text">
+        <h3>Mac</h3>
+        <p class="spec">macOS 12+ · Apple and Intel<br>DMG, 33 MB</p>
+      </div>
+      <a class="badge go" data-download="mac" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-mac.dmg">Download</a>
+    </div>
+    <div class="dl">
+      <div class="dl-text">
+        <h3>Windows <span class="tag">beta</span></h3>
+        <p class="spec">Windows 10+ · 64-bit<br>ZIP, 19 MB</p>
+      </div>
+      <a class="badge go" data-download="windows" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-windows-x64.zip">Download</a>
+    </div>
+    <div class="dl">
+      <div class="dl-text">
+        <h3>Linux <span class="tag">beta</span></h3>
+        <p class="spec">x86-64 · GTK 3<br>tar.gz, 16 MB</p>
+      </div>
+      <a class="badge go" data-download="linux" href="https://github.com/alks801/lamp-player-site/releases/download/v0.1.4/LampPlayer-0.1.4-linux-x64.tar.gz">Download</a>
+    </div>
+  </section>
+  <p class="dl-meta">Version 0.1.4 · <a href="changelog.html">What is new</a></p>
+  <details class="howto">
+    <summary>How to install</summary>
+    <ul>
+      <li>Android: the phone will ask to allow installing from the browser. That is normal for an app from outside a store.</li>
+      <li>iPhone: put your music into the Lamp Player folder in the Files app. The eject key in the player opens it for you.</li>
+      <li>Mac: open the file and drag Lamp Player to Applications. The app is signed and notarized by Apple.</li>
+      <li>Windows: unpack the archive and run LampPlayer.exe. At the "unknown publisher" warning choose "More info", then "Run anyway".</li>
+      <li>Linux: unpack the archive and run ./lamp-player.</li>
+      <li>The Windows and Linux versions are in beta: they have not been tried on real computers yet. If something does not work, please write.</li>
+    </ul>
+  </details>
 
   <div class="shots">
     <img src="img/1-classic-en.jpg" alt="Classic skin: LCD clock, spectrum analyzer, equalizer and playlist">
