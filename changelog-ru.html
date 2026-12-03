@@ -6,7 +6,7 @@
 <title>Lamp Player — история версий</title>
 <meta name="description" content="Что менялось в каждой версии Lamp Player.">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=20261202">
+<link rel="stylesheet" href="style.css?v=20261203">
 <script src="analytics.js?v=20261202" defer></script>
 </head>
 <body>
@@ -18,6 +18,17 @@
 
   <h1 class="page">ИСТОРИЯ ВЕРСИЙ</h1>
   <p>Что менялось в каждой версии. Последнюю можно <a href="ru.html">скачать на главной странице</a>; она ставится поверх прежней, настройки и папки с музыкой сохраняются. Под каждой версией есть ссылки на её файлы, если нужна именно она.</p>
+
+  <div class="panel">
+    <h2>0.2.0 <span class="date">3 декабря 2026</span></h2>
+    <p class="files">Скачать эту версию: <a data-download="apk" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-arm64.apk">Android</a> · <a data-download="mac" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-mac.dmg">Mac</a> · <a data-download="windows" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-windows-x64.zip">Windows</a> · <a data-download="linux" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-linux-x64.tar.gz">Linux</a></p>
+    <ul>
+      <li><b>FLAC + CUE = &lt;3.</b> Альбом одним файлом теперь делится на треки: с названиями и исполнителями, «вперёд» и «назад» работают. Плеер читает и отдельный .cue рядом с файлом (в том числе в старой Windows-1251), и вшитый внутрь FLAC</li>
+      <li>В списке треки называются по тегам: «Артист - Название», а не по имени файла. Сортировка «По артисту» и «По альбому»</li>
+      <li>На экранчике виден формат: «FLAC 900K 44 KHZ»</li>
+      <li>Android: если отдельный .cue не виден, добавьте папку заново через «+ПАПКА» — Android попросит разрешить доступ к ней</li>
+    </ul>
+  </div>
 
   <div class="panel">
     <h2>0.1.5 <span class="date">2 декабря 2026</span></h2>

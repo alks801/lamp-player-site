@@ -6,7 +6,7 @@
 <title>Lamp Player — version history</title>
 <meta name="description" content="What changed in each version of Lamp Player.">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=20261202">
+<link rel="stylesheet" href="style.css?v=20261203">
 <script src="analytics.js?v=20261202" defer></script>
 </head>
 <body>
@@ -18,6 +18,17 @@
 
   <h1 class="page">VERSION HISTORY</h1>
   <p>What changed in each version. The latest one is <a href="./">on the home page</a>; it installs over the previous one and keeps your settings and music folders. Under each version are links to its own files, in case you need that one.</p>
+
+  <div class="panel">
+    <h2>0.2.0 <span class="date">December 3, 2026</span></h2>
+    <p class="files">Download this version: <a data-download="apk" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-arm64.apk">Android</a> · <a data-download="mac" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-mac.dmg">Mac</a> · <a data-download="windows" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-windows-x64.zip">Windows</a> · <a data-download="linux" href="https://github.com/alks801/lamp-player-site/releases/download/v0.2.0/LampPlayer-0.2.0-linux-x64.tar.gz">Linux</a></p>
+    <ul>
+      <li><b>FLAC + CUE = &lt;3.</b> An album in one file is now split into tracks, with titles and artists, and next and previous work. The player reads a separate .cue next to the file (old Windows-1251 ones too) and one embedded in the FLAC</li>
+      <li>The playlist names tracks by their tags, "Artist - Title", not by file name. Sort by artist and by album</li>
+      <li>The display shows the format: "FLAC 900K 44 KHZ"</li>
+      <li>Android: if a separate .cue is not picked up, add the folder again with "+FOLDER": Android will ask to allow access to it</li>
+    </ul>
+  </div>
 
   <div class="panel">
     <h2>0.1.5 <span class="date">December 2, 2026</span></h2>
