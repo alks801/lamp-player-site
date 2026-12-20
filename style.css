@@ -67,6 +67,7 @@ a.badge.go:hover { background: #8cffb0; color: #07100a; }
 .dl .spec { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .dl .sub { font-size: 12px; font-style: italic; }
 .dl .badge { margin: 0; text-align: center; white-space: nowrap; }
+.dl .btns { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 640px) {
   .downloads { grid-template-columns: 1fr; gap: 8px; }
   .dl { flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; }

@@ -38,6 +38,8 @@
   //   download_ios     the App Store page of the iPhone version
   //       (data-download="ios"); sent with it: the page's language and
   //       where the link is, as above.
+  //   download_play    the Google Play page of the Android version
+  //       (data-download="play"); sent with it the same as download_ios.
   //   thanks_click     the link to the thanks page
   //   thanks_pay       a payment key of the thanks page; sent with it: the
   //       way ("tbank" or "yoomoney" for transfers in Russia, "world"
@@ -47,10 +49,11 @@
   const goalFor = (link) => {
     const language = document.documentElement.lang;
     const kind = link.dataset.download;
-    if (kind === 'ios') {
-      return ['download_ios', {
+    const stores = { ios: 'ios', play: 'android' };
+    if (stores[kind]) {
+      return [`download_${kind}`, {
         language,
-        platform: 'ios',
+        platform: stores[kind],
         place: link.closest('.files') ? 'history' : 'home',
       }];
     }
