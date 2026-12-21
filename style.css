@@ -133,7 +133,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   border: 2px solid var(--edge-light); border-right-color: var(--edge-dark); border-bottom-color: var(--edge-dark);
 }
 .feat b { display: block; margin-bottom: 4px; font-size: 14px; letter-spacing: 1px; color: var(--green); }
-.feat .formats { grid-column: 1 / -1; }
+.feat .formats, .feat .across { grid-column: 1 / -1; }
 .chips { margin: 2px 0 8px; }
 .chips span {
   display: inline-block; margin: 4px 6px 0 0; padding: 1px 8px; font-size: 15px; font-weight: 700;
